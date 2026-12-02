@@ -1,4 +1,5 @@
 
+//guardado y cambio modo oscuro/claro
 const btn = document.getElementById('theme-toggle');
 let tema = localStorage.getItem('theme') || 'dark';
 
@@ -17,8 +18,43 @@ function aplicar(modo) {
 }
 
 
+//validacion formulario
 
+const form = document.getElementById('form-contacto');
 
+if (form) {
+    const nombre = document.getElementById('nombre');
+    const email = document.getElementById('email');
+    const mensaje = document.getElementById('mensaje');
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    const validarCampo = (input, esValido) => {
+    input.classList.toggle('is-invalid', !esValido);
+    input.classList.toggle('is-valid', esValido);
+};
+
+    const validarTodo = () => {
+    const nombreOk = nombre.value.trim().length >= 2;
+    const emailOk = emailRegex.test(email.value.trim());
+    const mensajeOk = mensaje.value.trim().length >= 10;
+
+    validarCampo(nombre, nombreOk);
+    validarCampo(email, emailOk);
+    validarCampo(mensaje, mensajeOk);
+
+    return nombreOk && emailOk && mensajeOk;
+};
+
+    [nombre, email, mensaje].forEach((campo) => {
+    campo.addEventListener('input', validarTodo);
+});
+
+form.addEventListener('submit', (e) => {
+    if (!validarTodo()) {
+    e.preventDefault();
+    }
+});
+}
 
 
 

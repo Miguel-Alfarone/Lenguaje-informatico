@@ -80,7 +80,7 @@ header {
     padding: 6px 10px;
 }
 
-/* Bootstrap al abrir menú hamburguesa */
+/* menu desplegado */
 #navbarDrawer.show .nav-link {
     border-radius: 0;
     padding: 10px;
